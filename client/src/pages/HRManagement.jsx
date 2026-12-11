@@ -6,8 +6,8 @@ import {
   CalendarDays,
 } from "lucide-react";
 
-const API_URL = "https://zenhr-backend.onrender.com/api/hr";
-const ATTENDANCE_URL = "https://zenhr-backend.onrender.com/api/attendance";
+const API_URL = "https://zenhr.enzonic.dev/api/hr";
+const ATTENDANCE_URL = "https://zenhr.enzonic.dev/api/attendance";
 
 const initialFormData = {
   firstName: "",

@@ -12,8 +12,8 @@ import {
   X,
 } from "lucide-react";
 
-const API_URL = "https://zenhr-backend.onrender.com/api/tasks";
-const EMPLOYEE_URL = "https://zenhr-backend.onrender.com/api/employees";
+const API_URL = "https://zenhr.enzonic.dev/api/tasks";
+const EMPLOYEE_URL = "https://zenhr.enzonic.dev/api/employees";
 
 const emptyForm = {
   title: "",

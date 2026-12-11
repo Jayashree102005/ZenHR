@@ -20,7 +20,7 @@ import {
   FileText,
 } from "lucide-react";
 
-const API_URL = "https://zenhr-backend.onrender.com/api";
+const API_URL = "https://zenhr.enzonic.dev/api";
 
 // ==========================================
 // HELPER FUNCTIONS

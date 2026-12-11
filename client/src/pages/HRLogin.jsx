@@ -15,7 +15,7 @@ const HRLogin = () => {
 
     try {
       const response = await fetch(
-        "https://zenhr-backend.onrender.com/api/hr/login",
+        "https://zenhr.enzonic.dev/api/hr/login",
         {
           method: "POST",
           headers: {

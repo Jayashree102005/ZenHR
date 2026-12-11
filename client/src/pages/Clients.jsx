@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "https://zenhr-backend.onrender.com/api/clients";
+const API_URL = "https://zenhr.enzonic.dev/api/clients";
 
 const emptyForm = {
   companyName: "",

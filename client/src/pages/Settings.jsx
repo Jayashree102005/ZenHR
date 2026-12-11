@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = "https://zenhr-backend.onrender.com/api/settings";
+const API_URL = "https://zenhr.enzonic.dev/api/settings";
 
 const DEFAULT_WORKING_DAYS = [
   "Monday",

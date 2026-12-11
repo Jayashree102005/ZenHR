@@ -17,7 +17,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const API_URL = "https://zenhr-backend.onrender.com/api";
+const API_URL = "https://zenhr.enzonic.dev/api";
 
 function getLocalDateKey(date) {
   const year = date.getFullYear();

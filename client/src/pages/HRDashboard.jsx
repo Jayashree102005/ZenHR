@@ -18,7 +18,7 @@ import HRMyAttendanceActions from "./HRMyAttendanceActions";
 import Leave from "./Leave";
 import Tasks from "./Tasks";
 
-const API_URL = "https://zenhr-backend.onrender.com/api";
+const API_URL = "https://zenhr.enzonic.dev/api";
 
 const hrMenu = [
   { name: "Dashboard", icon: LayoutDashboard },

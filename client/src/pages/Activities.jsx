@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "https://zenhr-backend.onrender.com/api/activities";
-const LEADS_URL = "https://zenhr-backend.onrender.com/api/leads";
-const DEALS_URL = "https://zenhr-backend.onrender.com/api/deals";
+const API_URL = "https://zenhr.enzonic.dev/api/activities";
+const LEADS_URL = "https://zenhr.enzonic.dev/api/leads";
+const DEALS_URL = "https://zenhr.enzonic.dev/api/deals";
 
 const getAuthHeaders = () => {
   const token = localStorage.getItem("zenhr-token");

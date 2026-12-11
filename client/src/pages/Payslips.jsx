@@ -14,7 +14,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 
-const API_URL = "https://zenhr-backend.onrender.com/api";
+const API_URL = "https://zenhr.enzonic.dev/api";
 
 const monthNames = [
   "January", "February", "March", "April", "May", "June",

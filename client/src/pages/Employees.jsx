@@ -10,7 +10,7 @@ import {
 
 import AddEmployee from "../components/AddEmployee";
 
-const API_URL = "https://zenhr-backend.onrender.com/api";
+const API_URL = "https://zenhr.enzonic.dev/api";
 
 function Employees({ excludeHRAccounts = false }) {
   const [employees, setEmployees] = useState([]);

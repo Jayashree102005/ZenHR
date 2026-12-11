@@ -7,7 +7,7 @@ import {
   Eye,
 } from "lucide-react";
 
-const API_URL = "https://zenhr-backend.onrender.com/api";
+const API_URL = "https://zenhr.enzonic.dev/api";
 
 function Attendance() {
   const [employees, setEmployees] = useState([]);
