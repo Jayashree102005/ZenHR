@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
 import {
   RefreshCw,
   Search,
@@ -596,9 +597,7 @@ function Attendance() {
             </div>
 
             {loading ? (
-              <div className="p-8 text-center text-sm text-slate-500">
-                Loading attendance...
-              </div>
+              <LoadingSpinner text="Loading attendance..." />
             ) : (
               <AttendanceTable
                 records={selectedEmployeeAttendance}
@@ -701,9 +700,7 @@ function Attendance() {
             </div>
 
             {loading ? (
-              <div className="p-8 text-center text-sm text-slate-500">
-                Loading today's attendance...
-              </div>
+              <LoadingSpinner text="Loading today's attendance..." />
             ) : (
               <AttendanceTable
                 records={todayEmployeeAttendance}
@@ -743,9 +740,7 @@ function Attendance() {
             </div>
 
             {loading ? (
-              <div className="p-8 text-center text-sm text-slate-500">
-                Loading employees...
-              </div>
+              <LoadingSpinner text="Loading employees..." />
             ) : filteredEmployees.length === 0 ? (
               <div className="p-8 text-center text-sm text-slate-500">
                 No employees found.

@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
 import {
   LayoutDashboard,
   Users,
@@ -312,9 +313,11 @@ function HRDashboard({ onLogout }) {
           </div>
 
           {profileLoading && (
-            <p className="mb-5 text-sm text-blue-600">
-              Loading your profile...
-            </p>
+            <LoadingSpinner
+              text="Loading your profile..."
+              size={22}
+              className="mb-5 py-4"
+            />
           )}
 
           {profileError && (
@@ -355,9 +358,11 @@ function HRDashboard({ onLogout }) {
   const renderTodayLeaves = () => {
     if (loadingDashboard) {
       return (
-        <p className="py-6 text-center text-sm text-slate-400">
-          Loading leave details...
-        </p>
+        <LoadingSpinner
+          text="Loading leave details..."
+          size={24}
+          className="py-6"
+        />
       );
     }
 
@@ -411,9 +416,11 @@ function HRDashboard({ onLogout }) {
   const renderHighPriorityTasks = () => {
     if (loadingDashboard) {
       return (
-        <p className="py-6 text-center text-sm text-slate-400">
-          Loading task details...
-        </p>
+        <LoadingSpinner
+          text="Loading task details..."
+          size={24}
+          className="py-6"
+        />
       );
     }
 

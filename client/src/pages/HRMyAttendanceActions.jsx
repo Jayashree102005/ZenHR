@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
 import {
   Clock,
   LogIn,
@@ -539,9 +540,11 @@ function HRMyAttendanceActions() {
         </div>
 
         {loading && (
-          <p className="mt-3 text-sm text-slate-400">
-            Loading today's attendance...
-          </p>
+          <LoadingSpinner
+            text="Loading today's attendance..."
+            size={20}
+            className="mt-3 py-3"
+          />
         )}
 
         {message && (
@@ -676,9 +679,7 @@ function HRMyAttendanceActions() {
           </div>
 
           {historyLoading ? (
-            <p className="p-8 text-center text-sm text-slate-500">
-              Loading attendance history...
-            </p>
+            <LoadingSpinner text="Loading attendance history..." />
           ) : historyError ? (
             <p className="p-8 text-center text-sm text-red-500">
               {historyError}
@@ -804,9 +805,11 @@ function HRMyAttendanceActions() {
           </h3>
 
           {leaveLoading ? (
-            <p className="text-sm text-slate-400">
-              Loading leave history...
-            </p>
+            <LoadingSpinner
+              text="Loading leave history..."
+              size={24}
+              className="py-6"
+            />
           ) : leaves.length === 0 ? (
             <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center dark:border-slate-700">
               <CalendarDays

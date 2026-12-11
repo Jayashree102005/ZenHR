@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
 import {
   Search,
   CalendarDays,
@@ -360,9 +361,7 @@ function Leave() {
         {/* Leave Requests Table */}
         <div className="overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-slate-900">
           {loading ? (
-            <div className="p-10 text-center text-slate-500 dark:text-slate-400">
-              Loading leave requests...
-            </div>
+            <LoadingSpinner text="Loading leave requests..." className="py-10" />
           ) : filteredLeaves.length === 0 ? (
             <div className="p-10 text-center text-slate-500 dark:text-slate-400">
               No leave requests found for {months[Number(filterMonth)]}{" "}

@@ -9,11 +9,13 @@ import {
 } from "lucide-react";
 
 import AddEmployee from "../components/AddEmployee";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const API_URL = "https://zenhr.enzonic.dev/api";
 
 function Employees({ excludeHRAccounts = false }) {
   const [employees, setEmployees] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [showAddEmployee, setShowAddEmployee] = useState(false);
   const [selectedEmployee, setSelectedEmployee] = useState(null);
@@ -41,6 +43,7 @@ function Employees({ excludeHRAccounts = false }) {
 
   // Fetch Employees from backend
   async function fetchEmployees() {
+    setLoading(true);
     try {
       const response = await fetch(`${API_URL}/employees`, {
         headers: getAuthHeaders(),
@@ -56,6 +59,8 @@ function Employees({ excludeHRAccounts = false }) {
     } catch (error) {
       console.error("Error fetching employees:", error);
       alert(error.message);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -453,7 +458,14 @@ function Employees({ excludeHRAccounts = false }) {
             </thead>
 
             <tbody>
-              {filteredEmployees.map((employee) => {
+              {loading ? (
+                <tr>
+                  <td colSpan="6" className="px-5 py-8 text-center">
+                    <LoadingSpinner text="Loading employees..." />
+                  </td>
+                </tr>
+              ) : (
+                filteredEmployees.map((employee) => {
                 const isHR = employee.role?.toLowerCase() === "hr";
 
                 return (
@@ -561,9 +573,10 @@ function Employees({ excludeHRAccounts = false }) {
                     </td>
                   </tr>
                 );
-              })}
+              })
+              )}
 
-              {filteredEmployees.length === 0 && (
+              {!loading && filteredEmployees.length === 0 && (
                 <tr>
                   <td
                     colSpan={6}

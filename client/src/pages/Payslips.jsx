@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
 import {
   ReceiptText,
   Download,
@@ -717,9 +718,7 @@ function Payslips() {
         </div>
 
         {loading ? (
-          <div className="p-10 text-center text-sm text-gray-500 dark:text-gray-400">
-            Loading payslips...
-          </div>
+          <LoadingSpinner text="Loading payslips..." className="py-10" />
         ) : filteredPayslips.length === 0 ? (
           <div className="p-10 text-center">
             <ReceiptText

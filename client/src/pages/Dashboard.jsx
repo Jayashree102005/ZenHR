@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
 import {
   Users,
   CalendarCheck,
@@ -68,6 +69,7 @@ function Dashboard({ onPageChange }) {
   const [activities, setActivities] = useState([]);
 
   const [activityError, setActivityError] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchDashboardData() {
@@ -123,6 +125,8 @@ function Dashboard({ onPageChange }) {
       } catch (error) {
         console.error("Dashboard data error:", error);
         setActivityError(true);
+      } finally {
+        setLoading(false);
       }
     }
 
@@ -273,6 +277,12 @@ function Dashboard({ onPageChange }) {
       </header>
 
       {/* Statistics */}
+      {loading ? (
+        <div className={`${cardClass} flex min-h-[300px] items-center justify-center`}>
+          <LoadingSpinner text="Loading dashboard..." />
+        </div>
+      ) : (
+        <>
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon;
@@ -629,6 +639,8 @@ function Dashboard({ onPageChange }) {
           </table>
         </div>
       </section>
+        </>
+      )}
     </div>
   );
 }

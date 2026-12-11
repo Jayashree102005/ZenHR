@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
 import {
     Plus,
     Search,
@@ -457,7 +458,7 @@ function Projects() {
                                         colSpan="7"
                                         className="px-5 py-12 text-center text-sm text-gray-500 dark:text-gray-400"
                                     >
-                                        Loading projects...
+                                        <LoadingSpinner text="Loading projects..." />
                                     </td>
                                 </tr>
                             ) : filteredProjects.length === 0 ? (

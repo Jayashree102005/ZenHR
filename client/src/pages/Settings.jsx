@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const API_URL = "https://zenhr.enzonic.dev/api/settings";
 
@@ -279,9 +280,7 @@ function Settings() {
   if (loading) {
     return (
       <div className="flex min-h-[300px] items-center justify-center">
-        <p className="text-sm text-gray-500">
-          Loading settings...
-        </p>
+        <LoadingSpinner text="Loading settings..." />
       </div>
     );
   }

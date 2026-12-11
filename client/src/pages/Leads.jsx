@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const API_URL = "https://zenhr.enzonic.dev/api/leads";
 
@@ -268,7 +269,7 @@ function Leads() {
                     colSpan="7"
                     className="px-5 py-10 text-center text-gray-500 dark:text-slate-400"
                   >
-                    Loading leads...
+                    <LoadingSpinner text="Loading leads..." />
                   </td>
                 </tr>
               ) : filteredLeads.length === 0 ? (

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
 import {
   CalendarDays,
   Clock,
@@ -343,9 +344,7 @@ function MyAttendance() {
 
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
             {loading ? (
-              <div className="p-8 text-center text-sm text-slate-500">
-                Loading attendance records...
-              </div>
+              <LoadingSpinner text="Loading attendance records..." />
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[700px] text-left">

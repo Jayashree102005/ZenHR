@@ -4,7 +4,9 @@ import {
   Eye,
   RefreshCw,
   CalendarDays,
+  Loader2,
 } from "lucide-react";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const API_URL = "https://zenhr.enzonic.dev/api/hr";
 const ATTENDANCE_URL = "https://zenhr.enzonic.dev/api/attendance";
@@ -636,9 +638,7 @@ function HRManagement() {
           </div>
 
           {attendanceLoading ? (
-            <div className="p-8 text-center text-sm text-gray-500">
-              Loading HR attendance...
-            </div>
+            <LoadingSpinner text="Loading HR attendance..." />
           ) : attendance.length === 0 ? (
             <div className="p-8 text-center text-sm text-gray-500">
               No attendance records found for this month.
@@ -989,9 +989,7 @@ function HRManagement() {
       {/* HR List */}
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
         {loading ? (
-          <div className="p-8 text-center text-gray-500">
-            Loading HR accounts...
-          </div>
+          <LoadingSpinner text="Loading HR accounts..." />
         ) : hrs.length === 0 ? (
           <div className="p-8 text-center text-gray-500">
             No HR accounts found.
@@ -1051,7 +1049,8 @@ function HRManagement() {
                     {/* Today's Attendance */}
                     <td className="px-5 py-4">
                       {todayAttendanceLoading ? (
-                        <span className="text-xs text-gray-400">
+                        <span className="inline-flex items-center gap-1.5 text-xs text-gray-400">
+                          <Loader2 size={14} className="animate-spin text-blue-600" />
                           Loading...
                         </span>
                       ) : (

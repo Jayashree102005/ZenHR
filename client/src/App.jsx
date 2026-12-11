@@ -102,6 +102,25 @@ function App() {
   }, [currentPath, hr]);
 
   // ========================================
+  // PAGE TITLE
+  // ========================================
+  useEffect(() => {
+    const pageTitles = {
+      "/": "ZenHR | Human Resource Management",
+      "/admin-login": "Admin Login | ZenHR",
+      "/hr-login": "HR Login | ZenHR",
+      "/hr-change-password": "Change Password | ZenHR",
+      "/hr-dashboard": hr ? "HR Dashboard | ZenHR" : "ZenHR | Human Resource Management",
+      "/employee-login": "Employee Login | ZenHR",
+      "/employee-change-password": "Change Password | ZenHR",
+      "/employee-dashboard": "Employee Dashboard | ZenHR",
+      "/dashboard": admin ? `${selectedPage} | ZenHR` : "ZenHR | Human Resource Management",
+    };
+
+    document.title = pageTitles[currentPath] || "ZenHR | Human Resource Management";
+  }, [currentPath, selectedPage, admin, hr]);
+
+  // ========================================
   // ADMIN LOGIN
   // ========================================
   const handleAdminLogin = (adminData) => {
