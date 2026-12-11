@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import LoadingSpinner from "../components/LoadingSpinner";
 
-const API_URL = "https://zenhr.enzonic.dev/api/clients";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api/clients";
 
 const emptyForm = {
   companyName: "",
@@ -309,8 +309,8 @@ function Clients() {
                     <td className="px-5 py-4">
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-medium ${client.status === "Active"
-                            ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300"
-                            : "bg-gray-100 text-gray-600 dark:bg-slate-800 dark:text-slate-300"
+                          ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300"
+                          : "bg-gray-100 text-gray-600 dark:bg-slate-800 dark:text-slate-300"
                           }`}
                       >
                         {client.status}

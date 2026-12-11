@@ -47,7 +47,7 @@ const HRChangePassword = () => {
 
     try {
       const response = await fetch(
-        "https://zenhr.enzonic.dev/api/hr/change-password",
+        "https://zen-hr-5498f69b.easyhost.fun/api/hr/change-password",
         {
           method: "PUT",
           headers: {

@@ -13,8 +13,8 @@ import {
   X,
 } from "lucide-react";
 
-const API_URL = "https://zenhr.enzonic.dev/api/tasks";
-const EMPLOYEE_URL = "https://zenhr.enzonic.dev/api/employees";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api/tasks";
+const EMPLOYEE_URL = "https://zen-hr-5498f69b.easyhost.fun/api/employees";
 
 const emptyForm = {
   title: "",

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import LoadingSpinner from "../components/LoadingSpinner";
 
-const API_URL = "https://zenhr.enzonic.dev/api/settings";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api/settings";
 
 const DEFAULT_WORKING_DAYS = [
   "Monday",
@@ -455,11 +455,10 @@ function Settings() {
                 {ALL_WORKING_DAYS.map((day) => (
                   <label
                     key={day}
-                    className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border p-3 text-sm transition ${
-                      workingDays.includes(day)
+                    className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border p-3 text-sm transition ${workingDays.includes(day)
                         ? "border-blue-200 bg-blue-50 text-blue-700"
                         : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
-                    }`}
+                      }`}
                   >
                     <input
                       type="checkbox"

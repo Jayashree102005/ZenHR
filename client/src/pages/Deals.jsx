@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import LoadingSpinner from "../components/LoadingSpinner";
 
-const API_URL = "https://zenhr.enzonic.dev/api/deals";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api/deals";
 
 const getAuthHeaders = () => {
   const token = localStorage.getItem("zenhr-token");

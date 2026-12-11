@@ -18,7 +18,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const API_URL = "https://zenhr.enzonic.dev/api";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api";
 
 function getLocalDateKey(date) {
   const year = date.getFullYear();
@@ -283,362 +283,360 @@ function Dashboard({ onPageChange }) {
         </div>
       ) : (
         <>
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
-        {stats.map((stat) => {
-          const Icon = stat.icon;
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+            {stats.map((stat) => {
+              const Icon = stat.icon;
 
-          return (
-            <div
-              key={stat.title}
-              className={`${cardClass} p-5 hover:-translate-y-0.5 hover:shadow-md`}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                    {stat.title}
-                  </p>
-
-                  <h2 className="mt-3 text-3xl font-bold text-slate-800 dark:text-white">
-                    {stat.value}
-                  </h2>
-                </div>
-
+              return (
                 <div
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${stat.color}`}
+                  key={stat.title}
+                  className={`${cardClass} p-5 hover:-translate-y-0.5 hover:shadow-md`}
                 >
-                  <Icon size={22} />
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                        {stat.title}
+                      </p>
+
+                      <h2 className="mt-3 text-3xl font-bold text-slate-800 dark:text-white">
+                        {stat.value}
+                      </h2>
+                    </div>
+
+                    <div
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${stat.color}`}
+                    >
+                      <Icon size={22} />
+                    </div>
+                  </div>
+
+                  <p className="mt-4 text-xs text-slate-400 dark:text-slate-500">
+                    {stat.description}
+                  </p>
                 </div>
+              );
+            })}
+          </section>
+
+          {/* Attendance and Quick Actions */}
+          <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+
+            {/* Attendance Overview */}
+            <div className={`${cardClass} p-5 sm:p-6 xl:col-span-2`}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-bold text-slate-800 dark:text-white">
+                    Attendance Overview
+                  </h2>
+
+                  <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">
+                    Today's attendance summary
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onPageChange?.("Attendance")}
+                  className="flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700"
+                >
+                  View attendance
+                  <ArrowUpRight size={16} />
+                </button>
               </div>
 
-              <p className="mt-4 text-xs text-slate-400 dark:text-slate-500">
-                {stat.description}
-              </p>
+              <div className="mt-7">
+                <div className="mb-3 flex justify-between text-sm">
+                  <span className="font-medium text-slate-600 dark:text-slate-300">
+                    Attendance rate
+                  </span>
+
+                  <span className="font-bold text-slate-800 dark:text-white">
+                    {employees.length > 0
+                      ? Math.min(
+                        Math.round((presentToday / employees.length) * 100),
+                        100
+                      )
+                      : 0}
+                    %
+                  </span>
+                </div>
+
+                <div className="h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                  <div
+                    className="h-full rounded-full bg-blue-600 transition-all"
+                    style={{
+                      width: `${employees.length > 0
+                          ? Math.min(
+                            (presentToday / employees.length) * 100,
+                            100
+                          )
+                          : 0
+                        }%`,
+                    }}
+                  />
+                </div>
+
+                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div className="rounded-xl bg-emerald-50 p-4 dark:bg-emerald-950/50">
+                    <p className="text-xs font-medium text-emerald-600 dark:text-emerald-300">
+                      Present
+                    </p>
+                    <p className="mt-2 text-2xl font-bold text-emerald-700 dark:text-emerald-200">
+                      {presentToday}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-violet-50 p-4 dark:bg-violet-950/50">
+                    <p className="text-xs font-medium text-violet-600 dark:text-violet-300">
+                      Working
+                    </p>
+                    <p className="mt-2 text-2xl font-bold text-violet-700 dark:text-violet-200">
+                      {currentlyWorking}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-amber-50 p-4 dark:bg-amber-950/50">
+                    <p className="text-xs font-medium text-amber-600 dark:text-amber-300">
+                      On Leave
+                    </p>
+                    <p className="mt-2 text-2xl font-bold text-amber-700 dark:text-amber-200">
+                      {onLeave}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
-          );
-        })}
-      </section>
 
-      {/* Attendance and Quick Actions */}
-      <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-
-        {/* Attendance Overview */}
-        <div className={`${cardClass} p-5 sm:p-6 xl:col-span-2`}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
+            {/* Quick Actions */}
+            <div className={`${cardClass} p-5 sm:p-6`}>
               <h2 className="font-bold text-slate-800 dark:text-white">
-                Attendance Overview
+                Quick Actions
               </h2>
 
               <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">
-                Today's attendance summary
+                Common tasks
               </p>
-            </div>
 
-            <button
-              type="button"
-              onClick={() => onPageChange?.("Attendance")}
-              className="flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700"
-            >
-              View attendance
-              <ArrowUpRight size={16} />
-            </button>
-          </div>
-
-          <div className="mt-7">
-            <div className="mb-3 flex justify-between text-sm">
-              <span className="font-medium text-slate-600 dark:text-slate-300">
-                Attendance rate
-              </span>
-
-              <span className="font-bold text-slate-800 dark:text-white">
-                {employees.length > 0
-                  ? Math.min(
-                      Math.round((presentToday / employees.length) * 100),
-                      100
-                    )
-                  : 0}
-                %
-              </span>
-            </div>
-
-            <div className="h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-              <div
-                className="h-full rounded-full bg-blue-600 transition-all"
-                style={{
-                  width: `${
-                    employees.length > 0
-                      ? Math.min(
-                          (presentToday / employees.length) * 100,
-                          100
-                        )
-                      : 0
-                  }%`,
-                }}
-              />
-            </div>
-
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-xl bg-emerald-50 p-4 dark:bg-emerald-950/50">
-                <p className="text-xs font-medium text-emerald-600 dark:text-emerald-300">
-                  Present
-                </p>
-                <p className="mt-2 text-2xl font-bold text-emerald-700 dark:text-emerald-200">
-                  {presentToday}
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-violet-50 p-4 dark:bg-violet-950/50">
-                <p className="text-xs font-medium text-violet-600 dark:text-violet-300">
-                  Working
-                </p>
-                <p className="mt-2 text-2xl font-bold text-violet-700 dark:text-violet-200">
-                  {currentlyWorking}
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-amber-50 p-4 dark:bg-amber-950/50">
-                <p className="text-xs font-medium text-amber-600 dark:text-amber-300">
-                  On Leave
-                </p>
-                <p className="mt-2 text-2xl font-bold text-amber-700 dark:text-amber-200">
-                  {onLeave}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Quick Actions */}
-        <div className={`${cardClass} p-5 sm:p-6`}>
-          <h2 className="font-bold text-slate-800 dark:text-white">
-            Quick Actions
-          </h2>
-
-          <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">
-            Common tasks
-          </p>
-
-          <div className="mt-5 space-y-3">
-            <button
-              type="button"
-              onClick={() => onPageChange?.("Employees")}
-              className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left transition hover:border-blue-200 hover:bg-blue-50 dark:border-slate-700 dark:hover:border-blue-900 dark:hover:bg-slate-800 sm:p-4"
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                <UserPlus size={19} />
-              </span>
-
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                  Manage Employees
-                </span>
-
-                <span className="mt-1 block text-xs text-slate-400 dark:text-slate-500">
-                  View employee directory
-                </span>
-              </span>
-
-              <ChevronRight size={17} className="shrink-0 text-slate-400" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onPageChange?.("Attendance")}
-              className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left transition hover:border-emerald-200 hover:bg-emerald-50 dark:border-slate-700 dark:hover:border-emerald-900 dark:hover:bg-slate-800 sm:p-4"
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-                <Clock size={19} />
-              </span>
-
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                  Attendance
-                </span>
-
-                <span className="mt-1 block text-xs text-slate-400 dark:text-slate-500">
-                  View attendance records
-                </span>
-              </span>
-
-              <ChevronRight size={17} className="shrink-0 text-slate-400" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Activity Reminders */}
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="mb-1 text-sm font-semibold tracking-wider text-blue-600">
-              REMINDERS
-            </p>
-
-            <h2 className="text-xl font-bold text-slate-800 dark:text-white">
-              Activities & Schedule
-            </h2>
-
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Keep track of your calls, meetings and follow-ups.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onPageChange?.("Activities")}
-            className="flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700"
-          >
-            Manage Activities
-            <ArrowUpRight size={16} />
-          </button>
-        </div>
-
-        {activityError ? (
-          <div className={`${cardClass} p-6 text-center`}>
-            <AlertCircle className="mx-auto mb-2 text-amber-500" size={26} />
-            <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
-              Unable to load activities.
-            </p>
-            <p className="mt-1 text-xs text-slate-400">
-              Please check the Activities API.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-
-            {/* Today's Activities */}
-            <ActivitySection
-              title="Today's Activities"
-              subtitle="Scheduled for today"
-              icon={CalendarCheck}
-              color="blue"
-              activities={todayActivities}
-              emptyMessage="No activities scheduled for today."
-              onViewAll={() => onPageChange?.("Activities")}
-            />
-
-            {/* Tomorrow's Schedule */}
-            <ActivitySection
-              title="Tomorrow's Schedule"
-              subtitle="Coming up tomorrow"
-              icon={CalendarDays}
-              color="violet"
-              activities={tomorrowActivities}
-              emptyMessage="No activities scheduled for tomorrow."
-              onViewAll={() => onPageChange?.("Activities")}
-            />
-
-            {/* Overdue Activities */}
-            <ActivitySection
-              title="Overdue Activities"
-              subtitle="Pending follow-ups"
-              icon={AlertCircle}
-              color="red"
-              activities={overdueActivities}
-              emptyMessage="You're all caught up!"
-              onViewAll={() => onPageChange?.("Activities")}
-            />
-
-          </div>
-        )}
-      </section>
-
-      {/* Recent Employees */}
-      <section className={`${cardClass} overflow-hidden`}>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-5 dark:border-slate-800">
-          <div>
-            <h2 className="font-bold text-slate-800 dark:text-white">
-              Recent Employees
-            </h2>
-
-            <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">
-              Latest employees in your organization
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onPageChange?.("Employees")}
-            className="flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700"
-          >
-            View all
-            <ArrowUpRight size={16} />
-          </button>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[600px] text-left">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-400 dark:border-slate-800 dark:text-slate-500">
-                <th className="px-5 py-4 font-semibold">Employee</th>
-                <th className="px-5 py-4 font-semibold">Department</th>
-                <th className="px-5 py-4 font-semibold">Designation</th>
-                <th className="px-5 py-4 font-semibold">Status</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {recentEmployees.map((employee) => (
-                <tr
-                  key={employee._id}
-                  className="border-b border-slate-100 transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50"
+              <div className="mt-5 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => onPageChange?.("Employees")}
+                  className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left transition hover:border-blue-200 hover:bg-blue-50 dark:border-slate-700 dark:hover:border-blue-900 dark:hover:bg-slate-800 sm:p-4"
                 >
-                  <td className="px-5 py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                        {getInitials(employee)}
-                      </div>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                    <UserPlus size={19} />
+                  </span>
 
-                      <div>
-                        <p className="font-semibold text-slate-800 dark:text-slate-200">
-                          {employee.firstName} {employee.lastName}
-                        </p>
-
-                        <p className="text-xs text-slate-400 dark:text-slate-500">
-                          {employee.email || "-"}
-                        </p>
-                      </div>
-                    </div>
-                  </td>
-
-                  <td className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
-                    {employee.department || "-"}
-                  </td>
-
-                  <td className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
-                    {employee.designation || "-"}
-                  </td>
-
-                  <td className="px-5 py-4">
-                    <span
-                      className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-                        employee.status === "Active"
-                          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-                          : employee.status === "On Leave"
-                          ? "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
-                          : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
-                      }`}
-                    >
-                      {employee.status || "Unknown"}
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+                      Manage Employees
                     </span>
-                  </td>
-                </tr>
-              ))}
 
-              {recentEmployees.length === 0 && (
-                <tr>
-                  <td
-                    colSpan={4}
-                    className="px-5 py-10 text-center text-sm text-slate-400 dark:text-slate-500"
-                  >
-                    No employees found.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </section>
+                    <span className="mt-1 block text-xs text-slate-400 dark:text-slate-500">
+                      View employee directory
+                    </span>
+                  </span>
+
+                  <ChevronRight size={17} className="shrink-0 text-slate-400" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onPageChange?.("Attendance")}
+                  className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left transition hover:border-emerald-200 hover:bg-emerald-50 dark:border-slate-700 dark:hover:border-emerald-900 dark:hover:bg-slate-800 sm:p-4"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                    <Clock size={19} />
+                  </span>
+
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+                      Attendance
+                    </span>
+
+                    <span className="mt-1 block text-xs text-slate-400 dark:text-slate-500">
+                      View attendance records
+                    </span>
+                  </span>
+
+                  <ChevronRight size={17} className="shrink-0 text-slate-400" />
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* Activity Reminders */}
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="mb-1 text-sm font-semibold tracking-wider text-blue-600">
+                  REMINDERS
+                </p>
+
+                <h2 className="text-xl font-bold text-slate-800 dark:text-white">
+                  Activities & Schedule
+                </h2>
+
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  Keep track of your calls, meetings and follow-ups.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onPageChange?.("Activities")}
+                className="flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700"
+              >
+                Manage Activities
+                <ArrowUpRight size={16} />
+              </button>
+            </div>
+
+            {activityError ? (
+              <div className={`${cardClass} p-6 text-center`}>
+                <AlertCircle className="mx-auto mb-2 text-amber-500" size={26} />
+                <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                  Unable to load activities.
+                </p>
+                <p className="mt-1 text-xs text-slate-400">
+                  Please check the Activities API.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+
+                {/* Today's Activities */}
+                <ActivitySection
+                  title="Today's Activities"
+                  subtitle="Scheduled for today"
+                  icon={CalendarCheck}
+                  color="blue"
+                  activities={todayActivities}
+                  emptyMessage="No activities scheduled for today."
+                  onViewAll={() => onPageChange?.("Activities")}
+                />
+
+                {/* Tomorrow's Schedule */}
+                <ActivitySection
+                  title="Tomorrow's Schedule"
+                  subtitle="Coming up tomorrow"
+                  icon={CalendarDays}
+                  color="violet"
+                  activities={tomorrowActivities}
+                  emptyMessage="No activities scheduled for tomorrow."
+                  onViewAll={() => onPageChange?.("Activities")}
+                />
+
+                {/* Overdue Activities */}
+                <ActivitySection
+                  title="Overdue Activities"
+                  subtitle="Pending follow-ups"
+                  icon={AlertCircle}
+                  color="red"
+                  activities={overdueActivities}
+                  emptyMessage="You're all caught up!"
+                  onViewAll={() => onPageChange?.("Activities")}
+                />
+
+              </div>
+            )}
+          </section>
+
+          {/* Recent Employees */}
+          <section className={`${cardClass} overflow-hidden`}>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-5 dark:border-slate-800">
+              <div>
+                <h2 className="font-bold text-slate-800 dark:text-white">
+                  Recent Employees
+                </h2>
+
+                <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">
+                  Latest employees in your organization
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onPageChange?.("Employees")}
+                className="flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700"
+              >
+                View all
+                <ArrowUpRight size={16} />
+              </button>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[600px] text-left">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-400 dark:border-slate-800 dark:text-slate-500">
+                    <th className="px-5 py-4 font-semibold">Employee</th>
+                    <th className="px-5 py-4 font-semibold">Department</th>
+                    <th className="px-5 py-4 font-semibold">Designation</th>
+                    <th className="px-5 py-4 font-semibold">Status</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {recentEmployees.map((employee) => (
+                    <tr
+                      key={employee._id}
+                      className="border-b border-slate-100 transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50"
+                    >
+                      <td className="px-5 py-4">
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                            {getInitials(employee)}
+                          </div>
+
+                          <div>
+                            <p className="font-semibold text-slate-800 dark:text-slate-200">
+                              {employee.firstName} {employee.lastName}
+                            </p>
+
+                            <p className="text-xs text-slate-400 dark:text-slate-500">
+                              {employee.email || "-"}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+
+                      <td className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
+                        {employee.department || "-"}
+                      </td>
+
+                      <td className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
+                        {employee.designation || "-"}
+                      </td>
+
+                      <td className="px-5 py-4">
+                        <span
+                          className={`rounded-full px-3 py-1.5 text-xs font-semibold ${employee.status === "Active"
+                              ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                              : employee.status === "On Leave"
+                                ? "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
+                                : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                            }`}
+                        >
+                          {employee.status || "Unknown"}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+
+                  {recentEmployees.length === 0 && (
+                    <tr>
+                      <td
+                        colSpan={4}
+                        className="px-5 py-10 text-center text-sm text-slate-400 dark:text-slate-500"
+                      >
+                        No employees found.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
         </>
       )}
     </div>
@@ -738,11 +736,10 @@ function ActivitySection({
 
                     <div className="mt-2">
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                          activity.status === "Completed"
+                        className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${activity.status === "Completed"
                             ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
                             : "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
-                        }`}
+                          }`}
                       >
                         {activity.status || "Pending"}
                       </span>

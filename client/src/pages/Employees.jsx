@@ -11,7 +11,7 @@ import {
 import AddEmployee from "../components/AddEmployee";
 import LoadingSpinner from "../components/LoadingSpinner";
 
-const API_URL = "https://zenhr.enzonic.dev/api";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api";
 
 function Employees({ excludeHRAccounts = false }) {
   const [employees, setEmployees] = useState([]);
@@ -466,114 +466,114 @@ function Employees({ excludeHRAccounts = false }) {
                 </tr>
               ) : (
                 filteredEmployees.map((employee) => {
-                const isHR = employee.role?.toLowerCase() === "hr";
+                  const isHR = employee.role?.toLowerCase() === "hr";
 
-                return (
-                  <tr
-                    key={employee._id}
-                    className="border-b border-slate-100 transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50"
-                  >
-                    {/* Employee Details */}
-                    <td className="px-5 py-4">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${isHR
+                  return (
+                    <tr
+                      key={employee._id}
+                      className="border-b border-slate-100 transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50"
+                    >
+                      {/* Employee Details */}
+                      <td className="px-5 py-4">
+                        <div className="flex items-center gap-3">
+                          <div
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${isHR
                               ? "bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300"
                               : "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
-                            }`}
+                              }`}
+                          >
+                            {getInitials(employee)}
+                          </div>
+
+                          <div>
+                            <p className="font-semibold text-slate-800 dark:text-slate-200">
+                              {employee.firstName} {employee.lastName}
+                            </p>
+
+                            <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">
+                              {employee.email || "No email provided"}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+
+                      {/* Department */}
+                      <td className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
+                        {employee.department || "-"}
+                      </td>
+
+                      {/* Designation */}
+                      <td className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
+                        {employee.designation || (isHR ? "HR Manager" : "-")}
+                      </td>
+
+                      {/* Role */}
+                      <td className="px-5 py-4">
+                        <span
+                          className={`rounded-full px-3 py-1.5 text-xs font-semibold ${getRoleStyle(
+                            employee.role || "Employee"
+                          )}`}
                         >
-                          {getInitials(employee)}
-                        </div>
-
-                        <div>
-                          <p className="font-semibold text-slate-800 dark:text-slate-200">
-                            {employee.firstName} {employee.lastName}
-                          </p>
-
-                          <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">
-                            {employee.email || "No email provided"}
-                          </p>
-                        </div>
-                      </div>
-                    </td>
-
-                    {/* Department */}
-                    <td className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
-                      {employee.department || "-"}
-                    </td>
-
-                    {/* Designation */}
-                    <td className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
-                      {employee.designation || (isHR ? "HR Manager" : "-")}
-                    </td>
-
-                    {/* Role */}
-                    <td className="px-5 py-4">
-                      <span
-                        className={`rounded-full px-3 py-1.5 text-xs font-semibold ${getRoleStyle(
-                          employee.role || "Employee"
-                        )}`}
-                      >
-                        {employee.role || "Employee"}
-                      </span>
-                    </td>
-
-                    {/* Status */}
-                    <td className="px-5 py-4">
-                      <span
-                        className={`rounded-full px-3 py-1.5 text-xs font-semibold ${getStatusStyle(
-                          employee.status
-                        )}`}
-                      >
-                        {employee.status || "Unknown"}
-                      </span>
-                    </td>
-
-                    {/* Actions */}
-                    <td className="px-5 py-4">
-                      {isHR ? (
-                        <span className="text-xs text-slate-400 dark:text-slate-500">
-                          Manage in HR Management
+                          {employee.role || "Employee"}
                         </span>
-                      ) : (
-                        <div className="flex items-center gap-2">
-                          {/* Edit */}
-                          <button
-                            type="button"
-                            onClick={() => openEditEmployeeForm(employee)}
-                            title="Edit employee"
-                            className="rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:hover:border-blue-900 dark:hover:bg-slate-800 dark:hover:text-blue-300"
-                          >
-                            <Pencil size={15} />
-                          </button>
+                      </td>
 
-                          {/* Deactivate */}
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteEmployee(employee._id)}
-                            title="Deactivate employee"
-                            className="rounded-lg border border-amber-200 p-2 text-amber-600 transition hover:bg-amber-50 dark:border-amber-900 dark:hover:bg-amber-950"
-                          >
-                            <UserMinus size={15} />
-                          </button>
+                      {/* Status */}
+                      <td className="px-5 py-4">
+                        <span
+                          className={`rounded-full px-3 py-1.5 text-xs font-semibold ${getStatusStyle(
+                            employee.status
+                          )}`}
+                        >
+                          {employee.status || "Unknown"}
+                        </span>
+                      </td>
 
-                          {/* Permanent Delete */}
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handlePermanentDeleteEmployee(employee._id)
-                            }
-                            title="Permanently delete employee"
-                            className="rounded-lg border border-red-200 p-2 text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:hover:bg-red-950"
-                          >
-                            <Trash2 size={15} />
-                          </button>
-                        </div>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })
+                      {/* Actions */}
+                      <td className="px-5 py-4">
+                        {isHR ? (
+                          <span className="text-xs text-slate-400 dark:text-slate-500">
+                            Manage in HR Management
+                          </span>
+                        ) : (
+                          <div className="flex items-center gap-2">
+                            {/* Edit */}
+                            <button
+                              type="button"
+                              onClick={() => openEditEmployeeForm(employee)}
+                              title="Edit employee"
+                              className="rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:hover:border-blue-900 dark:hover:bg-slate-800 dark:hover:text-blue-300"
+                            >
+                              <Pencil size={15} />
+                            </button>
+
+                            {/* Deactivate */}
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteEmployee(employee._id)}
+                              title="Deactivate employee"
+                              className="rounded-lg border border-amber-200 p-2 text-amber-600 transition hover:bg-amber-50 dark:border-amber-900 dark:hover:bg-amber-950"
+                            >
+                              <UserMinus size={15} />
+                            </button>
+
+                            {/* Permanent Delete */}
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handlePermanentDeleteEmployee(employee._id)
+                              }
+                              title="Permanently delete employee"
+                              className="rounded-lg border border-red-200 p-2 text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:hover:bg-red-950"
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })
               )}
 
               {!loading && filteredEmployees.length === 0 && (

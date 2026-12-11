@@ -8,7 +8,7 @@ import {
   Eye,
 } from "lucide-react";
 
-const API_URL = "https://zenhr.enzonic.dev/api";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api";
 
 function Attendance() {
   const [employees, setEmployees] = useState([]);
@@ -418,12 +418,12 @@ function Attendance() {
                   <td className="px-6 py-4">
                     <span
                       className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${record.status === "Late"
-                          ? "bg-orange-50 text-orange-700 dark:bg-orange-950 dark:text-orange-300"
-                          : record.status === "Absent"
-                            ? "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300"
-                            : record.status === "Leave"
-                              ? "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
-                              : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                        ? "bg-orange-50 text-orange-700 dark:bg-orange-950 dark:text-orange-300"
+                        : record.status === "Absent"
+                          ? "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300"
+                          : record.status === "Leave"
+                            ? "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
+                            : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
                         }`}
                     >
                       {record.status || "Present"}

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API_URL = "https://zenhr.enzonic.dev/api/admin/auth/login";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api/admin/auth/login";
 
 function AdminLogin({ onLogin }) {
   const [email, setEmail] = useState("");

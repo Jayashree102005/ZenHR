@@ -8,8 +8,8 @@ import {
 } from "lucide-react";
 import LoadingSpinner from "../components/LoadingSpinner";
 
-const API_URL = "https://zenhr.enzonic.dev/api/hr";
-const ATTENDANCE_URL = "https://zenhr.enzonic.dev/api/attendance";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api/hr";
+const ATTENDANCE_URL = "https://zen-hr-5498f69b.easyhost.fun/api/attendance";
 
 const initialFormData = {
   firstName: "",
@@ -136,9 +136,8 @@ function HRManagement() {
 
       const today = new Date();
 
-      const url = `${ATTENDANCE_URL}?year=${today.getFullYear()}&month=${
-        today.getMonth() + 1
-      }`;
+      const url = `${ATTENDANCE_URL}?year=${today.getFullYear()}&month=${today.getMonth() + 1
+        }`;
 
       const response = await fetch(url, {
         headers: getAuthHeaders(),
@@ -348,9 +347,9 @@ function HRManagement() {
       if (!response.ok) {
         throw new Error(
           data.message ||
-            (isEditing
-              ? "Failed to update HR details"
-              : "Failed to create HR account")
+          (isEditing
+            ? "Failed to update HR details"
+            : "Failed to create HR account")
         );
       }
 
@@ -677,15 +676,14 @@ function HRManagement() {
 
                       <td className="px-5 py-4">
                         <span
-                          className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                            record.status === "Late"
+                          className={`rounded-full px-3 py-1 text-xs font-semibold ${record.status === "Late"
                               ? "bg-orange-100 text-orange-700"
                               : record.status === "Absent"
                                 ? "bg-red-100 text-red-700"
                                 : record.status === "Half Day"
                                   ? "bg-blue-100 text-blue-700"
                                   : "bg-emerald-100 text-emerald-700"
-                          }`}
+                            }`}
                         >
                           {record.status || "Present"}
                         </span>
@@ -1036,11 +1034,10 @@ function HRManagement() {
                     {/* Status */}
                     <td className="px-5 py-4">
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${
-                          hr.status === "Active"
+                        className={`rounded-full px-3 py-1 text-xs font-medium ${hr.status === "Active"
                             ? "bg-green-100 text-green-700"
                             : "bg-red-100 text-red-700"
-                        }`}
+                          }`}
                       >
                         {hr.status}
                       </span>

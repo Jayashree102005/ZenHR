@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
 
-const API_URL = "https://zenhr.enzonic.dev/api";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api";
 
 function EmployeeLogin() {
   const [email, setEmail] = useState("");

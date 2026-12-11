@@ -19,7 +19,7 @@ import HRMyAttendanceActions from "./HRMyAttendanceActions";
 import Leave from "./Leave";
 import Tasks from "./Tasks";
 
-const API_URL = "https://zenhr.enzonic.dev/api";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api";
 
 const hrMenu = [
   { name: "Dashboard", icon: LayoutDashboard },
@@ -303,8 +303,8 @@ function HRDashboard({ onLogout }) {
 
               <span
                 className={`mt-2 inline-flex rounded-full px-3 py-1 text-xs font-medium ${hr.status === "Active"
-                    ? "bg-green-100 text-green-700"
-                    : "bg-red-100 text-red-700"
+                  ? "bg-green-100 text-green-700"
+                  : "bg-red-100 text-red-700"
                   }`}
               >
                 {hr.status || "Status unavailable"}
@@ -656,8 +656,8 @@ function HRDashboard({ onLogout }) {
                     setSidebarOpen(false);
                   }}
                   className={`flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition ${isActive
-                      ? "bg-blue-50 text-blue-600"
-                      : "text-slate-600 hover:bg-slate-100"
+                    ? "bg-blue-50 text-blue-600"
+                    : "text-slate-600 hover:bg-slate-100"
                     }`}
                 >
                   <Icon size={19} />

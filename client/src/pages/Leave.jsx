@@ -9,7 +9,7 @@ import {
   Trash2,
 } from "lucide-react";
 
-const API_URL = "https://zenhr.enzonic.dev/api/leaves";
+const API_URL = "https://zen-hr-5498f69b.easyhost.fun/api/leaves";
 
 function Leave() {
   const [leaves, setLeaves] = useState([]);
